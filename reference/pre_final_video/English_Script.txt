@@ -1,0 +1,61 @@
+﻿SAOT | FULL GROUP PRESENTATION — BASIC PRE-FINAL
+14 minutes + 1 minute buffer. Five speakers: A (P01–03), D (P04–05), E (P06–07), B (P08–09), C (P10–11). A owns the conclusion slide design; C presents it. Bracketed actions are not spoken. All timings include pauses and interactions. Rehearse before class.
+
+P01 — INTRODUCTION | A | 0:00–0:30
+Good morning everyone. Our project is structure-aware optimal-transport blue-noise sampling. Here is an input image, the BNOT baseline, and our SAOT-Full result, rendered with the same dot settings. We ask: can sampling points respond to the structure of an image while maintaining balanced mass? We will explain our approach, validate its behavior, and demonstrate an interactive application.
+
+P02 — WHY BLUE NOISE? | A | 0:30–1:30
+Random sampling often produces clusters and gaps. A regular grid avoids some of these problems, but its periodic structure can cause visible artifacts. Blue noise seeks an even yet irregular distribution with suppressed low-frequency energy. These three point patterns are illustrations; our spectral evidence comes later. The BNOT baseline uses optimal transport to assign a target mass to each cell. Equal mass does not mean equal area. However, the objective is isotropic, so it does not explicitly follow local image orientation. It can also produce lattice-like patterns in nearly uniform regions. These limitations motivate our work on direction, boundaries and spacing.
+
+P03 — OUR METHOD | A | 1:30–2:30
+We retain the original transport objective and capacity target, and introduce three position regularizers. The first uses the image structure tensor to guide pair interactions. The second makes a cell-density entropy term differentiable through soft memberships. The third encourages diversity in nearest-neighbor spacing. The optimization alternates between a weight step, which balances cell mass, and a position step, which updates the sampling points. Our main benchmark contains eleven images, eight methods and three random seeds, for 264 runs. Each run uses 120 points and sixteen outer iterations. I will now hand over to our next speaker, who will explain the individual innovations.
+
+P04 — STRUCTURE-AWARE ANISOTROPY | D | 2:30–4:00
+The first innovation introduces directional information into the sampling objective. From the density gradient, we compute a structure tensor. Its local tangent and coherence describe the orientation and the strength of the structure. In the pair energy, we use different scales along the tangent and the normal, and coherence gates the regularizer. This allows the pair interaction to respond to local structure rather than a fixed direction. The figure compares the isotropic baseline, automatic structure-aware sampling, and a manually prescribed direction. The orange strokes illustrate direction information. They are a rendering layer, not by themselves proof of improved point placement. Across eleven images, the combined SAOT-Full method lowers mean alignment error from 40.93 to 40.61 degrees. The paired t-test gives a p-value of 0.0063. The improvement is small, and this comparison concerns the combined method rather than the anisotropy-only variant.
+
+P05 — DIFFERENTIABLE EDGE ENTROPY | D | 4:00–5:00
+Our second innovation targets density mixing near boundaries. A frozen hard-cell histogram is difficult to differentiate with respect to the positions. We replace hard membership with softmax membership, build density-bin probabilities, and minimize normalized entropy weighted by local density gradient. This concentrates the regularization near edges; in constant-density regions the term vanishes. The numerical gradient check reports a relative error of approximately 2.47 times ten to the minus nine. The mean cell entropy decreases slightly from 0.3926 to 0.3903 for the entropy-only method. The figure shows actual baseline and combined-method power cells. The change is subtle, and gradient correctness does not establish improved reconstruction. Next, we address spacing in flat regions.
+
+P06 — VARIATIONAL DE-REGULARIZATION | E | 5:00–6:00
+In a uniform density field, the first two regularizers vanish, and the baseline can remain overly regular. We compute nearest-neighbor distances, form a differentiable Gaussian soft histogram, and maximize its normalized entropy by minimizing the negative entropy. This encourages more varied spacing. In the uniform-density study with 256 points and five seeds, the coefficient of variation rises from 0.062 to 0.084, an increase of about 35.7 percent. Distance entropy also rises. The point sets illustrate this behavior. The overall performance costs will be discussed in the combined evaluation.
+
+P07 — BLUE-NOISE SPECTRAL VALIDATION | E | 6:00–7:30
+We also need to check whether the less regular distribution still retains the desired spectral behavior. The top row shows average periodograms; the bottom row shows radial power spectra across five seeds. Random sampling has appreciable low-frequency energy, whereas the transport-based methods show a suppressed central region. Comparing BNOT with SAOT-DR, spectral anisotropy changes from 0.970 to 0.958, while low-frequency power changes from 0.00129 to 0.00136. Capacity RMS residual decreases from 0.707 percent to 0.525 percent in this uniform experiment. The increase in low-frequency power is small but not zero, so we do not claim exact invariance. On constant density, DR-Full matches DR because the structure and edge terms vanish. These experiments support the spacing modification while also reminding us that different metrics must be evaluated together. Our next speaker will discuss the overall trade-offs and the system.
+P08 — THE GEOMETRY OF BALANCE (60 s; B speaker under the existing allocation)
+Having seen the individual regularizers, let us compare the methods as complete systems. The project reports 424 runs, including the main study, uniform-density tests and parameter sweeps. Across the main study, WCS is fast, at around 0.61 seconds, but its mean capacity RMS error is about 25 percent. The seven optimal-transport methods keep that error around 1.4 percent. The baseline also has a higher mean reconstruction SSIM than DR-Full. Compared with BNOT, DR-Full reduces normalized minimum spacing by 15.8 percent, increases transport cost by 3.5 percent, and increases runtime by 20.5 percent. This means that enabling every regularizer does not automatically improve every metric. We should select a method according to the application and the acceptable cost.
+[Full Evidence opens the eight-method table only if needed. These are descriptive means; do not imply statistical significance for all differences.]
+
+P09 — FROM MATHEMATICS TO EXPERIENCE (60 s; B speaker)
+To make the computed results accessible, we use an offline-to-interactive pipeline. The original Python solver computes the sampling points offline. The data bundle stores twelve variants per scene, with three scenes and thirty-six configurations in total. The browser then renders these stored point sets. In the repaired interface, changing a regularization slider selects an available configuration and displays the actual weights. We can inspect dots or oriented strokes, magnify a region, switch the background on or off, and view nearest-neighbor distance variation. A full-state reset restores the initial settings. This is interactive rendering, not real-time optimization. Our next speaker will demonstrate the system in practice.
+[No website launch on P09.]
+
+P10 — BEYOND THE POINT (240 s; C speaker)
+00:00–00:13 | OPENING
+[Click the embedded opening film. It is silent; let the original convergence frames and Camera renders speak for themselves.]
+Now let us see the original sampling results in an interactive system.
+
+00:13–00:55 | COMPARE
+[Click Live Demo once, or Alt+Tab to the pre-opened repaired HTML. Select Diagonal Bands, BNOT, Dots; turn background off. Select Full, maintain the same point size, then set anisotropy to 0.16.]
+We can inspect the stored sampling configurations with exactly the same rendering settings. This makes the changes in point placement easier to see. The slider selects a precomputed result rather than solving the optimization again. Notice that the interface shows the actual parameter combination. The goal here is to demonstrate how a user can inspect the results, not to repeat the derivation of the regularizer.
+
+00:55–01:35 | INSPECT
+[Select Sharp Edge, Full, Dots; turn background on, click near the boundary and inspect the corrected magnifier. Change edge entropy to 0.02 if desired.]
+The magnifier gives us a closer view of a selected region. The point-position changes here are subtle. We should not claim a dramatic improvement based on this image alone. The original power-cell evidence is available in the presentation if someone wants to examine it further.
+
+01:35–02:15 | MEASURE
+[Select Diagonal Bands, Full, Dots; turn background off. Change distance entropy to 32 or 64. Read the actual weights and displayed CV.]
+The interface also computes the variation of nearest-neighbor distances for the displayed point set. This gives the user numerical feedback when a visual change is hard to identify. This value belongs to the selected stored configuration, not the average of the uniform-density benchmark that we saw earlier.
+
+02:15–03:45 | RENDER
+[Select Camera, BNOT and Dots. Turn background on. Switch to Full with identical dot rendering, then to Strokes. Adjust stroke length and inspect a local region. The opening film has already shown the original convergence animation.]
+Finally, we apply the sampling results to a natural image. With the same dot settings, we can compare the two stored point configurations. By switching to strokes, we use local orientation information to create a different visual expression. This change in rendering is not, by itself, proof of improved sampling. It demonstrates a practical graphics application of the stored structure information. The original convergence animation illustrates the offline optimization process.
+
+03:45–04:00 | RESET AND HANDOFF
+[Return to the browser if needed, click Reset all, and return to P10.]
+The reset restores the default scene and controls, so the system is ready for another inspection. This connects our research data to a usable visualization. I will now summarize our main findings.
+
+OPTIONAL BACKUP / Q&A
+If the web fails, select OFFLINE BACKUP VIDEO on P10; click the embedded movie on hidden P17 (87.8 seconds). Narrate the actual screenshots and original convergence frames: 0–12 s system; 12–26 s matched comparison; 26–41 s boundary; 41–56 s spacing/spectra; 56–71 s Camera; 71–77.8 s convergence; 77.8–87.8 s reset. This is an edited evidence reel, not a continuous screen recording. Use the same explanation above, shorten it to match the reel, and continue to P11 after returning. If the embedded player fails, play assets/SAOT_Backup_Demo.mp4 directly. Full Evidence on P08 opens the eight-method table. Hidden slides 12–15 remain available in edit mode for Q&A. Source Code is on P11.
+
+P11 — CONCLUSION | C | 13:30–14:00
+To conclude, we integrate automatic structure awareness, differentiable edge entropy, and variational de-regularization into a capacity-constrained transport framework. The experimental improvements are measurable but come with trade-offs. Our interactive system makes these results easier to inspect and visualize. Future work includes more accurate optimization, spectral control and acceleration. Thank you for listening. We welcome your questions.

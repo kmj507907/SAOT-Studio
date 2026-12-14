@@ -1,0 +1,3 @@
+[submodule "upstream/saot-research"]
+	path = upstream/saot-research
+	url = https://github.com/HAOXUAN-stack/CG_Final_structure-aware-blue-noise.git

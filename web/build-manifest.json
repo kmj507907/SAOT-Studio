@@ -1,0 +1,44 @@
+{
+  "scripts": [
+    "web/src/01-base-2d.js",
+    "web/src/02-model-workspace.js",
+    "web/src/03-research-data-and-runtime.js",
+    "web/src/04-transfers-and-spatial.js",
+    "web/src/05-research-and-worker.js",
+    "web/src/06-advanced-controls.js",
+    "web/src/07-themes-and-samples.js",
+    "web/src/08-fit-and-bootstrap.js"
+  ],
+  "assets": {
+    "builtinMeshes": {
+      "literal": "web/data/builtinMeshes.json",
+      "sha256": "a85d9093605079d0434847e3d5a83838729b3888409d350241b12488c7d9d8c3"
+    },
+    "ORIGINAL": {
+      "literal": "web/data/ORIGINAL.json",
+      "sha256": "fcff7ab9ada25b53512831bb36b3ae318f822712deaf1125c298a771f673f991"
+    },
+    "EVIDENCE": {
+      "literal": "web/data/EVIDENCE.json",
+      "sha256": "e3cf54aa64dba3df160e9e1260d6f7a219c69734af2ae698b4cf0af1036e280f"
+    },
+    "UNIFORM": {
+      "literal": "web/data/UNIFORM.json",
+      "sha256": "05262aa314d4eeead4e1a3dc8e2dfbcbae3553c9c63315f30bf8a7f727cd4b08"
+    },
+    "SUMMARY": {
+      "literal": "web/data/SUMMARY.json",
+      "sha256": "51e39af55ac002e5638f4a78547b14d0f4418ba95e1e31d75009857a9f74aaac"
+    },
+    "sampleColorFinal": {
+      "literal": "web/data/sampleColorFinal.json",
+      "sha256": "f6318a32446eb3a426cbd92868d94140c168d244cb1c008397ed7a4b1f2ee962"
+    },
+    "sampleDepthFinal": {
+      "literal": "web/data/sampleDepthFinal.json",
+      "sha256": "535a5c4ed39cdfc3c2ec1656d38a5c3a2c26295a8b4a1f9639ed7c1b8c72f90b"
+    }
+  },
+  "original_sha256": "50d9c18d0648a11c544c3d0a9a983cdd456b877f3d75f2c6ee2947e2461e23f2",
+  "output": "dist/SAOT_Studio_Final.html"
+}

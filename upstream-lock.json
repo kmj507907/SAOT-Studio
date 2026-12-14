@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/HAOXUAN-stack/CG_Final_structure-aware-blue-noise.git",
+  "commit": "a299d81803e184c36e3f5ed3a2416faa7a47ce09",
+  "path": "upstream/saot-research",
+  "tree": "701b6ed2395f9d3aa937f917b6bd72ac7c4ac00d",
+  "license_file_found_in_tree": false,
+  "verified_paths": [
+    "src/saot.py",
+    "src/export_demo_data.py",
+    "README.md"
+  ],
+  "note": "Full upstream snapshot is linked, not physically included in this ZIP. Use git submodule update from the Git bundle or scripts/fetch_upstream.py."
+}
