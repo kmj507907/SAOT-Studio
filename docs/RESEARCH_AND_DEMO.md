@@ -1,5 +1,9 @@
 # 科研创新与互动系统展示对应表
 
+## 科研勘误 · 间距熵权重扫描
+
+原扫描脚本在 45 次 λd 扫描中误用了 `full`，导致间距权重未生效。已用 `dr_full` 重跑这 45 次，其余 90 条扫描记录保留。引用参数扫描时请使用[修正后的 135 条记录](../corrections/dereg-sweep/sweep_metrics_soft_corrected.csv)。[问题说明、补丁与验证](../corrections/dereg-sweep/README.md)
+
 ## 原始研究
 
 原项目以容量约束的 BNOT 为基础：R_aniso（结构驱动各向异性）、R_edge（可微边缘熵）、R_dr（距离熵变分去规则化）。W 步求权重、X 步更新位置。原始 `src/saot.py` 中的 `compute_structure`, `PairAnisotropy`, `SoftCellEntropy`, `DistanceEntropy`, `RasterPowerDiagram`, `optimize_saot` 是核心实现；`src/export_demo_data.py` 导出存档点集。软件没有把求解器重写为 JavaScript。

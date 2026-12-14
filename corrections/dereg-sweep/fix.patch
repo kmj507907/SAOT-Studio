@@ -1,0 +1,17 @@
+--- a/src/run_sweep.py
++++ b/src/run_sweep.py
+@@ -20,11 +20,12 @@
+     rho = normalize_density(make_images()[image_name])
+     la = value if sweep_type == "anisotropy" else 0.04
+     le = value if sweep_type == "entropy" else 0.005
+-    ld = value if sweep_type == "dereg" else 2.0
++    ld = value if sweep_type == "dereg" else 0.0
+     cfg = Config(n_points=120, n_outer=16, weight_maxiter=60,
+                  lambda_aniso=la, lambda_edge=le, lambda_dereg=ld,
+                  aniso_strength=1.5, seed=seed, soft_entropy=soft)
+-    result = optimize_saot(rho, cfg, "full")
++    method = "dr_full" if sweep_type == "dereg" else "full"
++    result = optimize_saot(rho, cfg, method)
+     row = result["stats"]
+     row.update(minimum_distance_stats(result["points"], rho.shape))
+     row.update(structure_alignment(result["points"], result["structure"]))
